@@ -1,0 +1,33 @@
+Họ tên:Nguyễn Xuân Cường
+Mã sinh viên: B26DTCN123
+Lớp: CNTT1
+Mã đề A
+
+Câu 1 
+1. vì sao trang có chữ nhưng mất màu: tại vì gắn sai link href
+2. Viết lại:<link rel="stylesheet" href="css/style.css">
+3. Nếu sửa trong f12 rồi f5 lại màu có còn không: chắc chắn không
+4. Muốn lưu lại lâu dài thì sửa trực tiếp trong file 
+Câu 2
+1. Đường dẫn kèm chuỗi truy vấn khi bấm Tìm (giữ nguyên trạng thái ban đầu):
+   /tim?buoi=sang
+2. Sửa mã HTML để bấm nhãn sẽ chọn ô chữ và gửi từ khóa với tên q:
+   <form action="/tim" method="get">
+       <label for="q">Từ khóa</label>
+       <input type="text" id="q" name="q" value="anh pho">
+       <input type="radio" name="buoi" value="sang" checked>
+       <input type="checkbox" name="tang" value="1">
+       <button>Tìm</button>
+   </form>
+   /tim?q=anh+pho&buoi=sang
+4. Giải thích vì sao ô đánh dấu không có trong dữ liệu:Vì ô đánh dấu checkbox có name="tang" ban đầu chưa được tích chọn. Theo quy chuẩn của HTML form, trình duyệt chỉ gửi dữ liệu của những checkbox đang được chọn; nếu bỏ trống thì sẽ không có trong chuỗi truy vấn
+Câu 3
+1. Màu chữ A và B:
+   - Chữ A có màu teal xanh
+   - Chữ B có màu purple tím
+2. Giải thích vì sao:
+   - Thẻ <p class="note">A</p> khớp cả hai quy tắc .note và p. Vì bộ chọn lớp (.note) có độ ưu tiên (specificity) là (0, 1, 0), cao hơn bộ chọn thẻ (p) có độ ưu tiên là (0, 0, 1), nên quy tắc .note { color: teal; } được áp dụng dù p nằm sau trong tệp CSS
+   - Thẻ <p>B</p> không có class="note" nên chỉ khớp với quy tắc p { color: purple; }, do đó chữ B có màu purple
+3. Quy tắc CSS viết thêm ở cuối tệp để chỉ chữ A đổi sang màu navy (giữ nguyên HTML):
+   p.note { color: navy; }
+   Vì p.note có độ ưu tiên (0, 1, 1) cao hơn .note (0, 1, 0) và lại nằm ở cuối tệp, nên ghi đè màu của chữ A thành navy mà không ảnh hưởng đến chữ B
